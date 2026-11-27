@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="LayeredDefenseGenerator/1.0" version="24.0.0">
+  <diagram id="hybrid-cloud-defense" name="Hybrid Cloud Layered Defense">
+    <mxGraphModel dx="1600" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_banner" value="Hybrid Cloud Layered Defense Blueprint — Network Topology &amp; Security Controls" style="text;html=1;strokeColor=none;fillColor=#1E293B;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1540" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="z_untrusted" value="UNTRUSTED ZONE (Internet / External)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#FEF2F2;strokeColor=#DC2626;swimlaneFillColor=#FEF2F2;dashed=1;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="220" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="z_perimeter" value="PERIMETER BOUNDARY" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#FFF7ED;strokeColor=#EA580C;swimlaneFillColor=#FFF7ED;dashed=1;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="290" y="60" width="190" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="z_dmz" value="ON-PREM DMZ (172.16.10.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#FEFCE8;strokeColor=#CA8A04;swimlaneFillColor=#FEFCE8;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="230" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="z_internal_fw" value="INTERNAL &amp; HYBRID BOUNDARY" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#FFF7ED;strokeColor=#EA580C;swimlaneFillColor=#FFF7ED;dashed=1;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="520" width="230" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="z_onprem" value="ON-PREMISES INTERNAL (10.10.0.0/16)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#EFF6FF;strokeColor=#2563EB;swimlaneFillColor=#EFF6FF;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="60" width="340" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="z_endpoints" value="Endpoints VLAN (10.10.10.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#EFF6FF;strokeColor=#2563EB;swimlaneFillColor=#EFF6FF;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_onprem">
+          <mxGeometry x="20" y="50" width="300" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="z_identity" value="Identity &amp; AD VLAN (10.10.20.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#EFF6FF;strokeColor=#2563EB;swimlaneFillColor=#EFF6FF;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_onprem">
+          <mxGeometry x="20" y="225" width="300" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="z_apps" value="Internal Apps &amp; DB (10.10.30.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#EFF6FF;strokeColor=#2563EB;swimlaneFillColor=#EFF6FF;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_onprem">
+          <mxGeometry x="20" y="400" width="300" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="z_sec_mgmt" value="Security &amp; Mgmt VLAN (10.10.99.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F5F3FF;strokeColor=#7C3AED;swimlaneFillColor=#F5F3FF;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_onprem">
+          <mxGeometry x="20" y="590" width="300" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="z_cloud_vpc" value="CLOUD VPC (10.20.0.0/16)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#ECFDF5;strokeColor=#059669;swimlaneFillColor=#ECFDF5;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="60" width="400" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="z_cloud_pub" value="Cloud Ingress Subnet (10.20.1.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#FEFCE8;strokeColor=#CA8A04;swimlaneFillColor=#FEFCE8;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_cloud_vpc">
+          <mxGeometry x="20" y="50" width="360" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="z_cloud_app" value="Cloud App Subnet (10.20.10.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#ECFDF5;strokeColor=#059669;swimlaneFillColor=#ECFDF5;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_cloud_vpc">
+          <mxGeometry x="20" y="265" width="360" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="z_cloud_data" value="Cloud Data Subnet (10.20.20.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F0FDFA;strokeColor=#0D9488;swimlaneFillColor=#F0FDFA;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_cloud_vpc">
+          <mxGeometry x="20" y="490" width="360" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="z_cloud_sec" value="Cloud Security Subnet (10.20.99.0/24)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F5F3FF;strokeColor=#7C3AED;swimlaneFillColor=#F5F3FF;dashed=0;fontStyle=1;fontSize=11;rounded=1;arcSize=6;" vertex="1" parent="z_cloud_vpc">
+          <mxGeometry x="20" y="690" width="360" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="n_internet" value="Internet / Threat Actors" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FECACA;strokeColor=#B91C1C;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="130" width="170" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_remote_users" value="Remote Users / Partners&lt;br&gt;(Zero-Trust VPN / TLS)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="230" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ext_mail" value="External Mail Servers&lt;br&gt;(SMTP / TLS)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="335" width="170" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_threat_feeds" value="Threat Intel &amp;amp; Cloud&lt;br&gt;Sandbox Signatures" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="815" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n_edge_router" value="Edge Router +&lt;br&gt;DDoS Mitigation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FED7AA;strokeColor=#C2410C;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="125" width="150" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ngfw1" value="Perimeter NGFW-1&lt;br&gt;Stateful + L7 WAF/TLS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FDBA74;strokeColor=#9A3412;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="225" width="150" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n_nips1" value="Inline NIPS Sensor-1&lt;br&gt;(Signature + Anomaly)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="355" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_rev_proxy" value="Reverse Proxy / Web Tier&lt;br&gt;172.16.10.10 [HIDS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF08A;strokeColor=#A16207;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="120" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_seg" value="Secure Email Gateway&lt;br&gt;172.16.10.20 [DMARC/CDR]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF08A;strokeColor=#A16207;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="210" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_api_gw" value="Public API Gateway&lt;br&gt;172.16.10.30 [HIDS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF08A;strokeColor=#A16207;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="300" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_bastion" value="Jump / Bastion Host&lt;br&gt;172.16.10.40 [MFA+PAM]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF08A;strokeColor=#A16207;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="390" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ngfw2" value="Internal Seg NGFW-2&lt;br&gt;Stateful + L7 App-ID" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FDBA74;strokeColor=#9A3412;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="580" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_nids2" value="Passive NIDS Sensor-2&lt;br&gt;(SPAN / TAP Mirror)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="695" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_vpn_gw" value="IPsec / Direct Connect GW&lt;br&gt;(169.254.10.1/30)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FED7AA;strokeColor=#C2410C;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="810" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_endpoints" value="Workstations &amp;amp; VDI&lt;br&gt;10.10.10.0/24 [EDR + HIDS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#BFDBFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_endpoints">
+          <mxGeometry x="20" y="45" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ad" value="Active Directory &amp;amp; IAM&lt;br&gt;10.10.20.0/24 [HIDS/HIPS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#BFDBFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_identity">
+          <mxGeometry x="20" y="45" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_core_db" value="ERP Apps &amp;amp; Core SQL DB&lt;br&gt;10.10.30.0/24 [EDR + HIDS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#BFDBFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_apps">
+          <mxGeometry x="20" y="45" width="260" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n_siem" value="SIEM / SOAR Correlation&lt;br&gt;10.10.99.10" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_sec_mgmt">
+          <mxGeometry x="20" y="45" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sandbox" value="Malware Sandbox Detonation&lt;br&gt;10.10.99.20 (Isolated VLAN)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_sec_mgmt">
+          <mxGeometry x="20" y="130" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sec_ctrl" value="IDS/IPS &amp;amp; EDR Manager&lt;br&gt;10.10.99.30" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_sec_mgmt">
+          <mxGeometry x="20" y="215" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_waf" value="Cloud WAF &amp;amp; ALB&lt;br&gt;(HTTPS 443 Only)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF08A;strokeColor=#A16207;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_pub">
+          <mxGeometry x="20" y="45" width="155" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_ngfw" value="Cloud NGFW / NAT&lt;br&gt;(L7 + Egress Filter)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FDBA74;strokeColor=#9A3412;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_pub">
+          <mxGeometry x="190" y="45" width="155" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_tgw" value="Cloud Transit / VPN GW (169.254.10.2/30)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FED7AA;strokeColor=#C2410C;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_pub">
+          <mxGeometry x="20" y="125" width="325" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_app" value="Microservices / Containers&lt;br&gt;10.20.10.0/24 [CWPP + HIDS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#A7F3D0;strokeColor=#047857;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_app">
+          <mxGeometry x="20" y="50" width="325" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_nids" value="Cloud NIDS Sensor (VPC Traffic Mirror)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_app">
+          <mxGeometry x="20" y="127" width="325" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_db" value="Managed RDS &amp;amp; Encrypted S3&lt;br&gt;10.20.20.0/24 [PrivateLink / KMS]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#99F6E4;strokeColor=#0F766E;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_data">
+          <mxGeometry x="20" y="50" width="325" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_sandbox" value="Cloud Malware Scanner &amp;amp; Sandbox&lt;br&gt;(Object Upload Detonation)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_sec">
+          <mxGeometry x="20" y="45" width="325" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud_logs" value="VPC Flow Logs &amp;amp; Cloud IDS -&amp;gt; SIEM" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#111827;fontSize=11;fontStyle=1;" vertex="1" parent="z_cloud_sec">
+          <mxGeometry x="20" y="128" width="325" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inet_edge" value="HTTPS/TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_internet" target="n_edge_router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_edge" value="VPN/HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#EA580C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_remote_users" target="n_edge_router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mail_edge" value="SMTP TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#CA8A04;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#CA8A04;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ext_mail" target="n_edge_router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_edge_fw" value="Inspect" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#EA580C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_edge_router" target="n_ngfw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw_ips" value="Inline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ngfw1" target="n_nips1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ips_web" value="443 Allow" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_nips1" target="n_rev_proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ips_seg" value="25 Allow" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_nips1" target="n_seg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ips_api" value="443 Allow" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_nips1" target="n_api_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_web_fw2" value="API/App" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_rev_proxy" target="n_ngfw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_seg_sandbox" value="Detonate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_seg" target="n_sandbox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_seg_ep" value="Clean Mail" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_seg" target="n_endpoints">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw2_ep" value="Filtered" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ngfw2" target="n_endpoints">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw2_ad" value="Auth/LDAPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ngfw2" target="n_ad">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw2_db" value="App-&gt;SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ngfw2" target="n_core_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw2_nids" value="SPAN Copy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ngfw2" target="n_nids2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nids_siem" value="Alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_nids2" target="n_siem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw2_vpn" value="Hybrid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#EA580C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ngfw2" target="n_vpn_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hybrid_ipsec" value="IPsec / Direct Connect" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;strokeWidth=1.6;dashed=0;startArrow=classic;endArrow=classic;fontSize=9;fontColor=#EA580C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_vpn_gw" target="n_tgw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inet_cwaf" value="Cloud HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#059669;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_internet" target="n_cloud_waf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cwaf_capp" value="mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#059669;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_cloud_waf" target="n_cloud_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tgw_capp" value="Hybrid API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=0;startArrow=classic;endArrow=classic;fontSize=9;fontColor=#059669;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_tgw" target="n_cloud_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_capp_cnids" value="Mirror" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_cloud_app" target="n_cloud_nids">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_capp_cdb" value="TLS SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.6;dashed=0;startArrow=none;endArrow=classic;fontSize=9;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_cloud_app" target="n_cloud_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cdb_csand" value="Scan Uploads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_cloud_db" target="n_cloud_sandbox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_clogs_siem" value="Telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_cloud_logs" target="n_siem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_feeds_ctrl" value="IOC Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=classic;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_threat_feeds" target="n_sec_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
